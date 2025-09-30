@@ -46,7 +46,7 @@ class Ball:
     def draw(self):
         self.image.draw(self.x,self.y)
     def update(self):
-        pass
+        self.y-=10
 
 
 
@@ -77,7 +77,7 @@ def reset_world():
     grass = Grass()
     world.append(grass)
 
-    
+
 def update_world():
     for game_object in world:
         game_object.update()
