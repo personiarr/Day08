@@ -44,6 +44,7 @@ class Ball:
         self.image=load_image('ball41x41.png')
         self.x=random.randint(0,800)
         self.y=599
+        self.speed = random.randint(3,20)
     def draw(self):
         self.image.draw(self.x,self.y)
     def update(self):
@@ -53,7 +54,14 @@ class Ball:
             elif self.y < 30+41:
                 self.y = 30+41
             else:
-                self.y-=10
+                self.y-=self.speed
+        else :
+            if self.y==30+21:
+                return
+            elif self.y < 30+21:
+                self.y = 30+21
+            else:
+                self.y-=self.speed
 
 
 
