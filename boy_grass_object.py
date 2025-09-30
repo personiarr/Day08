@@ -18,17 +18,13 @@ class Boy:
         self.locate = random.randint(0,300)
         self.run_frame = random.randint(0,7) * 4
         self.run_speed = random.randint(1,3)
-        self.run_add = 0
     def draw(self):
         self.run_image.clip_draw(self.run_frame//4 * 100, 0, 100, 100, self.locate, 90)
 
     def update(self):
         self.locate += self.run_speed
         self.run_frame = (self.run_frame + 1) % 32
-        if self.run_add > 10:
-            self.run_speed += random.randint(-1,2)
-            self.run_add = 0
-        self.run_add+=1
+        
 class Zombie:
     def __init__(self):
         self.image = load_image('zombie_run_animation.png')
