@@ -3,6 +3,44 @@ import random
 
 
 # Game object class here
+class Grass:
+    def __init__(self):
+        self.image = load_image('grass.png')
+    def draw(self):
+        self.image.draw(400, 30)
+    def update(self): # interaction
+        pass
+
+class Boy:
+    def __init__(self):
+        self.image = load_image('character.png')
+        self.run_image = load_image('run_animation.png')
+        self.locate = random.randint(0,300)
+        self.run_frame = random.randint(0,7) * 4
+        self.run_speed = random.randint(1,3)
+        self.run_add = 0
+    def draw(self):
+        self.run_image.clip_draw(self.run_frame//4 * 100, 0, 100, 100, self.locate, 90)
+
+    def update(self):
+        self.locate += self.run_speed
+        self.run_frame = (self.run_frame + 1) % 32
+        if self.run_add > 10:
+            self.run_speed += random.randint(-1,2)
+            self.run_add = 0
+        self.run_add+=1
+class Zombie:
+    def __init__(self):
+        self.image = load_image('zombie_run_animation.png')
+        self.frame = 0
+        self.x,self.y = 100,170
+    def draw(self):
+        frame_width = self.image.w // 10
+        frame_height = self.image.h
+        self.image.clip_draw(self.frame*frame_width, 0, frame_width, frame_height, self.x, self.y, frame_width //2, frame_height //2)
+    def update(self):
+        self.frame = (self.frame + 1) % 10
+        self.x += 5
 
 
 def handle_events():
@@ -15,10 +53,39 @@ def handle_events():
             running = False
 
 
+def reset_world():
+    global running
+    running = True
+
+    global world # 모든 게임객체 담는 리스트
+    world = []
+
+    zombie = Zombie()
+    world.append(zombie)
+    team = [Boy() for _ in range(11)]
+    world+=team
+    grass = Grass()
+    world.append(grass)
+def update_world():
+    for game_object in world:
+        game_object.update()
+def render_world():
+    clear_canvas()
+    for game_object in world:
+        game_object.draw()
+    update_canvas()
+
 
 
 open_canvas()
+reset_world()
 
+running = True
+while running:
+    handle_events()
+    update_world()
+    render_world()
+    delay(0.01)
 
 
 close_canvas()
