@@ -40,13 +40,20 @@ class Zombie:
 
 class Ball:
     def __init__(self):
+        self.ball_type = random.randint(0,1)#0:small. 1:big
         self.image=load_image('ball41x41.png')
         self.x=random.randint(0,800)
         self.y=599
     def draw(self):
         self.image.draw(self.x,self.y)
     def update(self):
-        self.y-=10
+        if self.ball_type==1:
+            if self.y==30+41:
+                return
+            elif self.y < 30+41:
+                self.y = 30+41
+            else:
+                self.y-=10
 
 
 
