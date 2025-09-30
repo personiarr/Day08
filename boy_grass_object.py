@@ -41,25 +41,30 @@ class Zombie:
 class Ball:
     def __init__(self):
         self.ball_type = random.randint(0,1)#0:small. 1:big
-        self.image=load_image('ball41x41.png')
+
+        if self.ball_type==0:
+            self.image=load_image('ball21x21.png')
+        else:
+            self.image = load_image('ball41x41.png')
         self.x=random.randint(0,800)
         self.y=599
         self.speed = random.randint(3,20)
     def draw(self):
         self.image.draw(self.x,self.y)
     def update(self):
+        ball_height = self.image.h
         if self.ball_type==1:
-            if self.y==30+41:
+            if self.y==30+ball_height:
                 return
-            elif self.y < 30+41:
-                self.y = 30+41
+            elif self.y < 30+ball_height:
+                self.y = 30+ball_height
             else:
                 self.y-=self.speed
         else :
-            if self.y==30+21:
+            if self.y==40+ball_height:
                 return
-            elif self.y < 30+21:
-                self.y = 30+21
+            elif self.y <40+ball_height:
+                self.y = 40+ball_height
             else:
                 self.y-=self.speed
 
@@ -82,6 +87,9 @@ def reset_world():
     global world # 모든 게임객체 담는 리스트
     world = []
 
+    grass = Grass()
+    world.append(grass)
+
     ball=[Ball() for _ in range(20)]
     world+=ball
 
@@ -89,8 +97,7 @@ def reset_world():
     world.append(zombie)
     team = [Boy() for _ in range(11)]
     world+=team
-    grass = Grass()
-    world.append(grass)
+
 
 
 def update_world():
