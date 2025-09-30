@@ -38,7 +38,7 @@ class Zombie:
         self.frame = (self.frame + 1) % 10
         self.x += 5
 
-class big_ball:
+class Ball:
     def __init__(self):
         self.image=load_image('ball41x41.png')
         self.x=random.randint(0,800)
@@ -67,8 +67,8 @@ def reset_world():
     global world # 모든 게임객체 담는 리스트
     world = []
 
-    Ball=big_ball()
-    world.append(Ball)
+    ball=[Ball() for _ in range(20)]
+    world+=ball
 
     zombie = Zombie()
     world.append(zombie)
@@ -76,6 +76,8 @@ def reset_world():
     world+=team
     grass = Grass()
     world.append(grass)
+
+    
 def update_world():
     for game_object in world:
         game_object.update()
