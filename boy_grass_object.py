@@ -95,6 +95,7 @@ def reset_world():
 
     zombie = Zombie()
     world.append(zombie)
+    
     team = [Boy() for _ in range(11)]
     world+=team
 
