@@ -24,7 +24,7 @@ class Boy:
     def update(self):
         self.locate += self.run_speed
         self.run_frame = (self.run_frame + 1) % 32
-        
+
 class Zombie:
     def __init__(self):
         self.image = load_image('zombie_run_animation.png')
@@ -37,6 +37,17 @@ class Zombie:
     def update(self):
         self.frame = (self.frame + 1) % 10
         self.x += 5
+
+class big_ball:
+    def __init__(self):
+        self.image=load_image('ball41x41.png')
+        self.x=random.randint(0,800)
+        self.y=599
+    def draw(self):
+        self.image.draw(self.x,self.y)
+    def update(self):
+        pass
+
 
 
 def handle_events():
@@ -55,6 +66,9 @@ def reset_world():
 
     global world # 모든 게임객체 담는 리스트
     world = []
+
+    Ball=big_ball()
+    world.append(Ball)
 
     zombie = Zombie()
     world.append(zombie)
